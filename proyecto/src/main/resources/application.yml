@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: batch-legacy-migration
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bancoxyz_batch
+    username: bancoxyz
+    password: bancoxyz123
+    driver-class-name: org.postgresql.Driver
+
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      # hay 3 Jobs definidos, siempre hay que indicar cual correr:
+      # --spring.batch.job.name=reporteTransaccionesDiariasJob
+      enabled: true
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-postgres.sql
+
+# ruta base donde estan los CSV legacy, configurable por linea de comando
+# ejemplo para usar otra semana: --batch.input.dir=data/semana_1
+batch:
+  input:
+    dir: data/semana_3
+
+# tasas de interes mensual de ejemplo aplicadas por tipo de cuenta
+intereses:
+  tasa-ahorro: 0.005
+  tasa-prestamo: 0.012
+  tasa-hipoteca: 0.008
